@@ -956,3 +956,13 @@ a:focus-visible, button:focus-visible {
   .site-footer { border: 0; padding: 10px 0 0; font-size: 8pt; }
   a { color: inherit; }
 }
+
+/* 1분 소개 영상 */
+.intro-film { padding: 0 0 56px; }
+.film-frame { margin: 0; }
+.film-frame video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; background: #F7FAF8;
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.film-frame figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
+@media print { .intro-film { display: none; } }
