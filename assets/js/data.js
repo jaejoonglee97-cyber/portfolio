@@ -1313,7 +1313,7 @@ const PROJECTS = [
     title: "협회 브랜딩키트 — 브랜드 기준서·디자인 시스템·양식",
     summary: "게시글마다 달랐던 색과 기관명 표기를 하나의 기준으로 모으고, 누구나 바로 쓰는 게시글·카드뉴스·계획서 양식까지 만든 서울특별시사회복지사협회 브랜딩키트",
     period: "2026.11 –",
-    status: "초안 · 사무처 검토 중",
+    status: "제작 완료",
     tier: "major",
     category: ["콘텐츠·홍보", "디지털 전환"],
     role: ["기획", "제작"],
@@ -1322,7 +1322,7 @@ const PROJECTS = [
     featuredStory: "새 디자인을 입히기보다, 협회가 이미 가진 로고·홈페이지·좋은 글 습관에서 기준을 찾아 누구나 따라 쓸 수 있는 형태로 정리했습니다.",
     visibility: "public",
     metrics: [
-      { value: "12쪽", label: "브랜드 기준서 v1.0(초안)" },
+      { value: "12쪽", label: "브랜드 기준서 v1.0" },
       { value: "9건", label: "분석한 홈페이지 게시글" },
       { value: "7종", label: "바로 쓰는 양식 미리보기" },
     ],
@@ -1352,7 +1352,7 @@ const PROJECTS = [
       alternatives:
         "외부 디자이너에게 새 CI를 맡기거나 화려한 디자인 가이드를 만드는 방법도 있었지만, 지금 협회에 필요한 건 새 얼굴보다 '이미 가진 얼굴을 매번 같게 보이게 하는 기준'이라고 판단했습니다. 그래서 로고는 다시 그리지 않고 협회가 제공한 원본만 쓰고, 색도 새로 정하지 않고 로고와 홈페이지에서 찾았습니다.",
       nextTime:
-        "사무처 검토와 결재를 거쳐 '초안' 표기를 떼는 것이 먼저입니다. 이어서 Canva 브랜드키트 등록과 한글(.hwpx) 계획서 서식을 만들고, 공식 CI 매뉴얼과 로고 벡터 원본을 확보하면 수치를 대조해 보완할 예정입니다. 적용 3개월 뒤에는 실제 게시글에서 양식이 얼마나 쓰였는지 세어 보고 기준서를 고치려 합니다.",
+        "다음으로 Canva 브랜드키트 등록과 한글(.hwpx) 계획서 서식을 만들고, 공식 CI 매뉴얼과 로고 벡터 원본을 확보하면 수치를 대조해 보완할 예정입니다. 적용 3개월 뒤에는 실제 게시글에서 양식이 얼마나 쓰였는지 세어 보고 기준서를 고치려 합니다.",
       stack: "브랜드 기준서(PDF), 디자인 토큰(tokens.json), HTML 양식 / Claude Cowork(기준서·디자인 시스템), Claude Code(양식·영상)",
       gallery: [
         { src: "assets/img/brand-guide-cover.jpg", caption: "브랜드 기준서 표지와 개요 — 목적·배경·적용 범위" },
@@ -1362,7 +1362,8 @@ const PROJECTS = [
         { src: "assets/img/brand-guide-templates.jpg", caption: "양식 — 홈페이지 게시글 HTML, 카드뉴스·SNS" },
         { src: "assets/img/brand-guide-plan.jpg", caption: "계획서·발표자료 양식과 단계별 적용 계획" },
       ],
-      note: "브랜드 기준서는 회원조직팀이 작성한 초안으로, 사무처 검토·결재를 거쳐 확정될 예정입니다. 로고는 협회가 제공한 원본 파일만 사용했습니다.",
+      video: { src: "assets/video/brand-kit.mp4", poster: "assets/video/brand-kit-poster.jpg", caption: "40초 소개 영상 — 사무처 회의에서 브랜딩키트를 소개하려고 만든 영상" },
+      note: "로고는 협회가 제공한 원본 파일만 사용했습니다.",
     },
   },
 ];

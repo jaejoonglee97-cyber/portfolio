@@ -159,6 +159,15 @@
     return "<ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>";
   }
 
+  // 소개 영상 한 편 (누를 때만 받는다)
+  function film(v) {
+    return (
+      '<figure class="film-frame"><video controls preload="none" playsinline' +
+      (v.poster ? ' poster="' + v.poster + '"' : "") + '><source src="' + v.src + '" type="video/mp4" /></video>' +
+      (v.caption ? "<figcaption>" + v.caption + "</figcaption>" : "") + "</figure>"
+    );
+  }
+
   // 갤러리 (여러 장 스크린샷)
   function gallery(items) {
     if (!items || !items.length) return "";
@@ -198,6 +207,7 @@
     sec("다른 방법은 없었을까", para(d.alternatives)) +
     sec("다음에 비슷한 일을 만나면", para(d.nextTime)) +
     sec("사용 기술과 AI", para(d.stack)) +
+    (d.video ? sec("소개 영상", film(d.video)) : "") +
     (d.gallery && d.gallery.length ? sec("관련 화면", gallery(d.gallery)) : "") +
     (d.note ? '<p class="detail-note">' + d.note + "</p>" : "");
 
