@@ -167,8 +167,8 @@
       items
         .map(function (g) {
           return (
-            "<figure><img src=\"" + g.src + '" alt="' + (g.caption || p.title + " 화면") +
-            '" loading="lazy" />' +
+            '<figure><a href="' + g.src + '" target="_blank" rel="noopener" aria-label="원본 크기로 보기"><img src="' + g.src + '" alt="' + (g.caption || p.title + " 화면") +
+            '" loading="lazy" /></a>' +
             (g.caption ? "<figcaption>" + g.caption + "</figcaption>" : "") +
             "</figure>"
           );
