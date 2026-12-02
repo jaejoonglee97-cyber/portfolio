@@ -131,8 +131,14 @@ const PROJECTS = [
       gallery: [
         { src: "assets/img/apply-dashboard-1.png", caption: "운영자 대시보드 — 참여 단계·선호 플랫폼·디지털 전환 준비도 등 신청 현황 집계" },
         { src: "assets/img/apply-dashboard-2.png", caption: "운영자 대시보드 — 기관 규모·서류심사 상태·자치구별 신청 분포" },
+        { src: "assets/img/apply-required.jpg", caption: "1단계 필수 기준 점검 — 담당자가 비영리 인증·플랫폼 적격·신뢰도를 먼저 확인하고, 하나라도 탈락이면 자동 제외" },
+        { src: "assets/img/apply-doc-score.jpg", caption: "서류 심사 화면 — 왼쪽 신청서를 보며 오른쪽에서 2~4단계 항목별 점수 입력" },
+        { src: "assets/img/apply-doc-results.jpg", caption: "서류 심사 집계 — 심사위원 6명의 평균 점수로 면접 추천·경계선·탈락을 실시간 구분" },
+        { src: "assets/img/apply-interview-score.jpg", caption: "면접 평가 화면 — 신청 내용과 다섯 평가 항목(각 20점)을 한 화면에" },
+        { src: "assets/img/apply-interview-results.jpg", caption: "면접 결과 집계 — 위원별 채점 성향을 Z점수로 보정한 순위와 원점수 순위를 함께 비교" },
+        { src: "assets/img/apply-interview-form.jpg", caption: "서명 평가표 — 위원별·기관별 평가표를 서명과 함께 인쇄·PDF로 보관" },
       ],
-      note: "대시보드는 개인 식별정보 없는 집계 화면입니다. 신청서 등 개인정보가 포함된 화면은 샘플 데이터로 교체 후 게시할 예정입니다.",
+      note: "대시보드는 개인 식별정보 없는 집계 화면입니다. 심사 화면은 실제 운영 화면으로, 기관명·접수번호·자치구·심사위원 이름·의견·서명을 모자이크 처리했습니다.",
     },
   },
   {
