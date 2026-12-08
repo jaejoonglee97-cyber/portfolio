@@ -77,7 +77,7 @@
   // 번역이 끝나기 전 한국어가 잠깐 보이지 않도록 숨겨 둔다(최대 1.5초)
   root.classList.add("i18n-pending");
   setTimeout(function () { root.classList.remove("i18n-pending"); }, 1500);
-  document.write('<script src="assets/i18n/' + lang + '.js?v=1"><\/script>');
+  document.write('<script src="assets/i18n/' + lang + '.js?v=2"><\/script>');
 
   I.applyData = function () {
     I.dict = window.I18N_DICT || {};
