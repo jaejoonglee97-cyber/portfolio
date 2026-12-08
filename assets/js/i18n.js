@@ -181,11 +181,29 @@
       if (!b) return;
       var to = b.getAttribute("data-lang");
       try { localStorage.setItem("lang", to); } catch (x) {}
+      // 지금 보고 있는 구역을 기억해 두고, 주소 끝의 #구역(예: #archive)은 뗀다
+      // (그대로 두면 새 언어로 열 때마다 그 구역으로 뛰어간다)
+      var here = "";
+      document.querySelectorAll("section[id], [id].section").forEach(function (s) {
+        if (s.getBoundingClientRect().top <= 120) here = s.id;
+      });
+      try { sessionStorage.setItem("langKeep", JSON.stringify({ id: here, path: location.pathname })); } catch (x) {}
       var u = new URL(location.href);
       if (to === "ko") u.searchParams.delete("lang"); else u.searchParams.set("lang", to);
+      u.hash = "";
       location.href = u.toString();
     });
   }
+  // 언어를 바꾼 뒤 열렸다면, 보던 구역으로 돌려놓는다
+  function restore() {
+    var keep = null;
+    try { keep = JSON.parse(sessionStorage.getItem("langKeep") || "null"); sessionStorage.removeItem("langKeep"); } catch (x) {}
+    if (!keep || keep.path !== location.pathname || !keep.id) return;
+    var el = document.getElementById(keep.id);
+    if (el) requestAnimationFrame(function () { el.scrollIntoView({ block: "start", behavior: "instant" }); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restore);
+  else restore();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
 })();
