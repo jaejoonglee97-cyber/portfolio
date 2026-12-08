@@ -3,7 +3,7 @@
    - 사전: assets/i18n/<lang>.js 가 window.I18N_DICT = { "한국어 원문": "번역" } 를 채운다
    - 데이터(data.js)는 I18N.applyData() 로 통째로, 화면에 박힌 문구는 DOM 을 훑어 바꾼다 */
 (function () {
-  var LANGS = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "中文"]];
+  var LANGS = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "中文"], ["es", "Español"]];
   var codes = LANGS.map(function (l) { return l[0]; });
   var q = null;
   try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
@@ -31,7 +31,15 @@
     ".lang-menu button:hover{background:var(--tint,rgba(52,211,153,.14))}" +
     ".lang-menu button[aria-selected=true]{color:var(--teal,#34d399);font-weight:700}" +
     "html:not([lang=ko]) .btn-pdf{display:none}" +
-    "@media (min-width:801px){html:not([lang=ko]) .site-header .nav{flex-wrap:nowrap;gap:0}html:not([lang=ko]) .nav a{padding:10px 7px;font-size:.82rem;white-space:nowrap}html:not([lang=ko]) .site-header .wrap{gap:10px}}" +
+    // 다른 언어는 메뉴 글자가 길어서, 넓은 화면에서만 한 줄로 펴고 그보다 좁으면 모바일처럼 접는다
+    "@media (min-width:1181px){html:not([lang=ko]) .site-header .nav{flex-wrap:nowrap;gap:0}html:not([lang=ko]) .nav a{padding:10px 7px;font-size:.82rem;white-space:nowrap}html:not([lang=ko]) .site-header .wrap{gap:10px}}" +
+    "@media (min-width:801px) and (max-width:1180px){html:not([lang=ko]) .site-header .wrap{flex-wrap:wrap}" +
+    "html:not([lang=ko]) .menu-toggle{display:inline-flex;align-items:center;order:2}" +
+    "html:not([lang=ko]) .site-header .lang-switch{order:1;margin-left:auto}" +
+    "html:not([lang=ko]) .site-header .nav{display:none;order:3;width:100%;margin-left:0;flex-direction:column;align-items:stretch;gap:0;padding:4px 0 14px}" +
+    "html:not([lang=ko]) .site-header .nav.open{display:flex}" +
+    "html:not([lang=ko]) .nav a{padding:10px 4px;border-bottom:1px solid var(--line);border-radius:0}" +
+    "html:not([lang=ko]) .nav .theme-toggle{margin-top:12px;align-self:flex-start}}" +
     "html:lang(ja) *,html:lang(zh-Hans) *{word-break:normal!important;line-break:strict}" +
     "html:lang(ja) body{font-family:'Pretendard Variable',Pretendard,'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif}" +
     "html:lang(zh-Hans) body{font-family:'Pretendard Variable',Pretendard,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}" +
