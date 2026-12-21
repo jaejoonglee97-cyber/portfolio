@@ -53,6 +53,27 @@
   var idx = -1;
   publicProjects.forEach(function (p, i) { if (p.slug === slug) idx = i; });
 
+  // 검색·공유용 메타: 프로젝트마다 제목·설명·대표 이미지·주소를 바꾼다
+  // (스크립트를 읽는 검색엔진용. 카카오톡처럼 스크립트를 읽지 않는 곳은 기본 미리보기를 쓴다)
+  function setPageMeta(p) {
+    var base = (SITE.siteUrl || location.origin + "/").replace(/\/?$/, "/");
+    var url = base + "project.html?slug=" + encodeURIComponent(p.slug);
+    var img = p.image ? base + p.image.replace(/^\//, "") : null;
+    function meta(attr, key, val) {
+      if (!val) return;
+      var el = document.head.querySelector("meta[" + attr + '="' + key + '"]');
+      if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
+      el.setAttribute("content", val);
+    }
+    var t = document.title, desc = p.summary || "";
+    meta("name", "description", desc);
+    meta("property", "og:title", t); meta("property", "og:description", desc); meta("property", "og:url", url);
+    meta("name", "twitter:title", t); meta("name", "twitter:description", desc);
+    if (img) { meta("property", "og:image", img); meta("name", "twitter:image", img); }
+    var can = document.head.querySelector('link[rel="canonical"]');
+    if (can) can.setAttribute("href", url);
+  }
+
   var titleEl = document.getElementById("pTitle");
   var summaryEl = document.getElementById("pSummary");
   var metaEl = document.getElementById("pMeta");
@@ -70,6 +91,7 @@
   var d = p.detail;
 
   document.title = p.title + " | 이재중 포트폴리오";
+  setPageMeta(p);
   titleEl.textContent = p.title;
   summaryEl.textContent = p.summary;
 

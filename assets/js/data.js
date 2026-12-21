@@ -74,7 +74,7 @@ const SITE = {
   emailDomain: "naver.com",
   updated: "2026-10-28",
   // PDF 마지막 장에 넣을 공개 주소. 비워 두면 지금 열어 둔 사이트 주소를 씀
-  siteUrl: "",
+  siteUrl: "https://portfolio-rosy-delta-15.vercel.app/",
 };
 
 const PROJECTS = [
