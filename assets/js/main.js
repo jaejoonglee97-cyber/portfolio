@@ -239,25 +239,15 @@
     }
   }
 
-  /* ---------- 해 온 일 ---------- */
-  var fitGrid = document.getElementById("fitGrid");
-  if (fitGrid && typeof FIT !== "undefined") {
-    FIT.forEach(function (g) {
-      var card = document.createElement("div");
-      card.className = "fit-card reveal";
-      card.innerHTML =
-        "<h3>" + g.area + "</h3><ul>" +
-        g.items.map(function (it) {
-          return "<li><span>" + it.text + "</span>" +
-            (it.links.length
-              ? '<span class="fit-links">' + it.links.map(function (l) {
-                  return '<a href="project.html?slug=' + l[1] + '">' + l[0] + " \u2192</a>";
-                }).join("") + "</span>"
-              : "") +
-            "</li>";
-        }).join("") + "</ul>";
-      fitGrid.appendChild(card);
-    });
+  /* ---------- 활동 흐름 ---------- */
+  var flowBox = document.getElementById("flowStepper");
+  if (flowBox && typeof FLOW !== "undefined") {
+    flowBox.innerHTML = FLOW.map(function (f, i) {
+      return '<div class="step"><div class="step-dot">' + (i + 1) + '</div><div class="step-body"><div class="label">' + f.label +
+        '</div><div class="desc">' + f.links.map(function (l) {
+          return '<a href="project.html?slug=' + l[1] + '">' + l[0] + "</a>";
+        }).join(" · ") + "</div></div></div>";
+    }).join("");
   }
 
   /* ---------- 강점 카드 덱 ---------- */

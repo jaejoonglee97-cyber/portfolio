@@ -85,7 +85,7 @@
   // 번역이 끝나기 전 한국어가 잠깐 보이지 않도록 숨겨 둔다(최대 1.5초)
   root.classList.add("i18n-pending");
   setTimeout(function () { root.classList.remove("i18n-pending"); }, 1500);
-  document.write('<script src="assets/i18n/' + lang + '.js?v=2"><\/script>');
+  document.write('<script src="assets/i18n/' + lang + '.js?v=3"><\/script>');
 
   I.applyData = function () {
     I.dict = window.I18N_DICT || {};
@@ -95,7 +95,7 @@
       return o;
     }
     function rep(v) { return typeof v === "string" ? I.t(v) : walk(v); }
-    ["STATS", "SITE", "PROJECTS", "STRENGTHS", "FIT", "AI_FLOW", "MEDIA", "ACTIVITY"].forEach(function (name) {
+    ["STATS", "SITE", "PROJECTS", "STRENGTHS", "FLOW", "AI_FLOW", "MEDIA", "ACTIVITY"].forEach(function (name) {
       try { var o = (0, eval)(name); if (o) walk(o); } catch (e) {}
     });
   };
@@ -110,6 +110,8 @@
     var r = I.t(norm(v));
     if (r !== norm(v)) {
       var lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0];
+      // 번역문이 U+2060 으로 시작하면 앞말에 붙여 쓴다 (한국어의 띄어쓰기를 없앤다)
+      if (r.charAt(0) === "\u2060") { lead = ""; r = r.slice(1); }
       node.nodeValue = lead + r + trail;
     }
   }

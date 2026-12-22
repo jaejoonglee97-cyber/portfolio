@@ -44,15 +44,15 @@
   html += page("", "", "",
     '<div class="cover">' +
       '<div class="cover-left">' +
-        '<p class="eyebrow">사회복지사 이재중 · 조직 운영 · 업무 자동화</p>' +
-        '<h1>사람이 할 일에,<br /><span class="hl">사람이 집중</span>할 수 있도록.</h1>' +
-        '<p class="sub">협회에서 사업을 운영하며 모집·선발, 계약·정산, 직원 교육처럼 조직을 받치는 일을 맡아 왔습니다. ' +
-        "반복되는 일은 Claude Code로 도구를 만들어 줄이고, 동료가 자기 일에 집중할 수 있게 돕습니다.</p>" +
+        '<p class="eyebrow">Social Worker · Digital Maker</p>' +
+        '<h1 class="long">우리가 사회복지를 하는 이유는<br /><span class="hl">사람을 만나기</span> 위해서입니다.</h1>' +
+        '<p class="sub">사회복지를 더 본질적으로, 더 잘하기 위해 변할 때입니다. ' +
+        "반복되는 일은 덜고, 사람을 만나는 시간을 늘리는 도구를 직접 만들어 운영합니다.</p>" +
         '<div class="chips">' + SITE.fields.map(function (f) { return '<span class="chip">' + f + "</span>"; }).join("") + "</div>" +
         '<div class="hi">' +
-          "<div><b>69곳</b><span>공고부터 서류·면접, 최종 선정까지 직접 운영한 선발 절차</span></div>" +
+          "<div><b>3개년</b><span>기획부터 운영까지 맡아 온 사회복지 현장 디지털 전환 사업</span></div>" +
           "<div><b>60여 명</b><span>직접 만들어 지금도 운영하는 업무 시스템의 실제 사용자</span></div>" +
-          "<div><b>3개년</b><span>모집·계약·정산·교육까지 맡아 온 디지털 전환 사업</span></div>" +
+          "<div><b>40개 기관</b><span>현장이 직접 도구를 만들어 본 열매똑똑 해커톤 참여 기관</span></div>" +
         "</div>" +
         '<dl class="who">' +
           "<dt>현재</dt><dd>서울특별시사회복지사협회 회원조직팀 · 사회복지사 (2024.07 –)</dd>" +
@@ -77,14 +77,16 @@
   html += page("01", "소개", "",
     '<div class="about">' +
       '<div class="txt">' +
-        '<p class="lead">사람을 돕는 일을 해 왔고, 이제는 함께 일하는 사람을 돕고 싶습니다.</p>' +
-        "<p>서울특별시사회복지사협회에서 3개년 디지털 전환 사업을 맡아, 참여기관을 공개 모집해 서류·면접으로 선발하고, 강사와 계약하고, 기관과 협약을 맺고, 정산까지 사업의 한 해를 처음부터 끝까지 운영해 왔습니다.</p>" +
-        "<p>조직 안의 일도 함께 맡았습니다. 직원행복위원회에서 직원 의견을 모아 노사회의를 진행했고, 스마트워크 위원회 정기회의를 운영했으며, 사내 강사로 동료 교육을 맡았습니다. 회원광장에서는 처우개선과 경력 인정 문의에 답해 왔습니다.</p>" +
-        "<p>반복되는 일을 보면 도구로 만들어 줄여 왔습니다. 신청·심사, 계약 전자서명, 정산, 일정 알림처럼 손이 많이 가던 일을 Claude Code 등으로 직접 만들어 실제 업무에 쓰고 있습니다. 사람의 정보를 다루는 일이라, 실제 정보 대신 가짜 정보로 먼저 시험하고 정보가 어디로 전송되는지부터 확인합니다.</p>" +
+        '<p class="lead">콘텐츠로 사람을 향하던 마음이, 지금은 서비스로 향합니다.</p>' +
+        '<p>사회복지 현장에서 저는 어르신 한 분의 이야기, 동네의 장면처럼 사람의 이야기를 전하는 일부터 시작했습니다. 그 일을 하며, 정작 현장을 지치게 하는 건 마음이 아니라 반복되는 수작업과 끊긴 업무 흐름이라는 걸 여러 번 확인했습니다.</p>' +
+        '<p>그래서 현장에 남아 필요한 도구를 직접 만드는 쪽을 택했습니다. 신청·심사, 교육 운영, 자가진단, 정산처럼 손이 많이 가던 일을 서비스로 바꾸고, 기획부터 제작과 운영까지 끝까지 맡아 왔습니다.</p>' +
         '<div class="howbox"><b>제가 일하는 방식은 단순합니다.</b>' +
           "<p>먼저 듣고, 쉬운 말로 정리하고, 필요하면 직접 만듭니다. 쓰는 도구는 계속 바뀌지만, 함께 일하는 사람이 이해하고 계속 쓸 수 있게 만드는 것이 가장 중요하다고 생각합니다.</p>" +
           "<q>기술은 어디서든 배울 수 있지만, 그 기술을 현장에 맞게 풀어내는 건 또 다른 역량이기 때문이다.</q>" +
           "<cite>— 열매똑똑 스마트워크 사업 담당자 인터뷰, 웰페어이슈(2025.06)</cite></div>" +
+        '<div class="about-shots">' + [["901473", "오픈 캠퍼스 앱 개발 워크숍"], ["895635", "네트워킹 캠퍼스"]].map(function (x) {
+          return "<figure>" + shot("assets/img/record/" + x[0] + ".jpg") + "<figcaption>" + x[1] + "</figcaption></figure>";
+        }).join("") + "</div>" +
       "</div>" +
       "<div>" +
         '<p class="k" style="margin-bottom:3mm">경력</p>' +
@@ -101,11 +103,15 @@
       "</div>" +
     "</div>");
 
-  /* ---------- 3. 해 온 일 ---------- */
-  html += page("02", "이런 일을 해 왔습니다", "사업을 운영하며, 그리고 조직 안에서 맡아 온 일",
-    '<div class="fit-wrap"><div class="fit">' + FIT.map(function (g) {
-      return '<div class="fitbox"><h3>' + g.area + "</h3><ul>" + g.items.map(function (it) {
-        return "<li>" + it.text + (it.links.length ? "<em>→ " + it.links.map(function (l) { return l[0]; }).join(" · ") + "</em>" : "") + "</li>";
+  /* ---------- 3. 활동 흐름 ---------- */
+  var told = {};
+  html += page("02", "활동 흐름", "사업을 맡아 운영하며, 단계마다 필요한 도구를 직접 만들어 이어 붙였습니다",
+    '<div class="fit-wrap flow-wrap"><div class="fit flow5">' + FLOW.map(function (f, i) {
+      return '<div class="fitbox"><h3><i>' + (i + 1) + "</i>" + f.label + "</h3><ul>" + f.links.map(function (l) {
+        var p = pub.filter(function (x) { return x.slug === l[1]; })[0];
+        var sum = p && !told[l[1]] ? p.summary : "";
+        told[l[1]] = true;
+        return "<li><b>" + l[0] + "</b>" + (sum ? "<p>" + sum + "</p>" : "") + "</li>";
       }).join("") + "</ul></div>";
     }).join("") + "</div>" +
     '<div class="strip">' + [["956491", "참여기관 협약"], ["957297", "강사양성 워크숍"], ["959573", "관리자 트레이닝"], ["908534", "담당자 중간점검"]].map(function (x) {
@@ -117,12 +123,13 @@
     .sort(function (a, b) { return (a.featuredRank || 99) - (b.featuredRank || 99); });
   featured.forEach(function (p, i) {
     var d = p.detail;
-    var gal = (d.gallery || []).map(function (g) { return g.src; }).filter(function (s) { return s !== p.image; });
+    var main = p.cardImage || p.image;  // 첫 화면 카드와 같은 사진을 크게 쓴다
+    var gal = [p.image].concat((d.gallery || []).map(function (g) { return g.src; })).filter(function (s, k, all) { return s !== main && all.indexOf(s) === k; });
     var extra = gal.slice(0, 2);
     var live = (p.links || []).filter(function (l) { return l.type !== "repo"; })[0];
     html += page("03", "대표 프로젝트 " + (i + 1) + " / " + featured.length, "",
       '<div class="feat">' +
-        '<div class="feat-shots">' + shot(p.image) +
+        '<div class="feat-shots">' + shot(main) +
           '<div class="row' + (extra.length === 1 ? " one" : "") + '">' + extra.map(function (s) { return shot(s); }).join("") + "</div>" +
         "</div>" +
         '<div class="feat-info">' +
