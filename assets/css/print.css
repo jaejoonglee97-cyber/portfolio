@@ -261,3 +261,4 @@ a { color: inherit; text-decoration: none; }
 .about-shots figure { display: flex; flex-direction: column; min-height: 0; }
 .about-shots .shot { flex: 1; min-height: 0; }
 .about-shots figcaption { margin-top: 1.5mm; font-size: 8pt; color: var(--muted); }
+.cards.four { grid-template-columns: repeat(4, 1fr); }

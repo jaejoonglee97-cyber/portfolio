@@ -157,9 +157,12 @@
   }
   var majors = pub.filter(function (p) { return p.tier === "major" || p.tier === "minor"; })
     .sort(function (a, b) { return (a.tier === "minor") - (b.tier === "minor") || parseInt(a.no, 10) - parseInt(b.no, 10); });
-  for (var k = 0; k < majors.length; k += 6) {
-    html += page("04", "주요 프로젝트", "사업 운영과 업무 도구 (" + (k / 6 + 1) + "/" + Math.ceil(majors.length / 6) + ")",
-      '<div class="cards">' + majors.slice(k, k + 6).map(card).join("") + "</div>");
+  // 한 쪽에 6개(3열). 마지막 쪽에 한두 개만 남으면 앞쪽을 8개(4열)로 채워 빈 쪽을 줄인다
+  var sizes = [], left = majors.length;
+  while (left > 0) { var take = left % 6 && left % 6 < 3 && left > 6 ? 8 : 6; sizes.push(Math.min(take, left)); left -= take; }
+  for (var k = 0, pg = 0; pg < sizes.length; k += sizes[pg], pg++) {
+    html += page("04", "주요 프로젝트", "사업 운영과 업무 도구 (" + (pg + 1) + "/" + sizes.length + ")",
+      '<div class="cards' + (sizes[pg] > 6 ? " four" : "") + '">' + majors.slice(k, k + sizes[pg]).map(card).join("") + "</div>");
   }
 
   /* ---------- 9. 작은 실험 ---------- */

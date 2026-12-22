@@ -65,11 +65,29 @@
     if (n !== s && Object.prototype.hasOwnProperty.call(d, n)) return d[n];
     return null;
   }
+  // 숫자 하나만 달라진 문구("전체 27개" → "전체 28개")는 같은 번역에 숫자만 바꿔 쓴다
+  var numIndex = null;
+  function lookNumber(s) {
+    var m = s.match(/\d+/g);
+    if (!m || m.length !== 1) return null;
+    if (!numIndex) {
+      numIndex = {};
+      var d = I.dict || window.I18N_DICT || {};
+      Object.keys(d).forEach(function (k) {
+        var a = k.match(/\d+/g), b = String(d[k]).match(/\d+/g);
+        if (a && b && a.length === 1 && b.length === 1 && a[0] === b[0]) numIndex[k.replace(/\d+/, "#")] = d[k].replace(/\d+/, "#");
+      });
+    }
+    var t = numIndex[s.replace(/\d+/, "#")];
+    return t ? t.replace("#", m[0]) : null;
+  }
   I.t = function (s) {
     if (lang === "ko" || typeof s !== "string" || !HANGUL.test(s)) return s;
     var r = look(s);
     if (r != null) return r;
     var n = norm(s);
+    var byNum = lookNumber(n);
+    if (byNum != null) return byNum;
     for (var i = 0; i < SUFFIX.length; i++) {
       var suf = SUFFIX[i];
       if (n.length > suf.length && n.slice(-suf.length) === suf) {
@@ -85,7 +103,7 @@
   // 번역이 끝나기 전 한국어가 잠깐 보이지 않도록 숨겨 둔다(최대 1.5초)
   root.classList.add("i18n-pending");
   setTimeout(function () { root.classList.remove("i18n-pending"); }, 1500);
-  document.write('<script src="assets/i18n/' + lang + '.js?v=3"><\/script>');
+  document.write('<script src="assets/i18n/' + lang + '.js?v=4"><\/script>');
 
   I.applyData = function () {
     I.dict = window.I18N_DICT || {};
