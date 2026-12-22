@@ -1381,7 +1381,7 @@ const PROJECTS = [
     category: ["운영 시스템", "디지털 전환"],
     role: ["기획", "개발"],
     tags: ["채용 운영", "블라인드 심사", "권한 분리", "감사 기록"],
-    ai: [],
+    ai: ["Claude Code"],
     featuredStory: "지원자, 채용 담당자, 심사위원, 채용 책임자가 각자 볼 것만 보도록 화면과 권한을 나눴습니다. 가상 지원자 75명으로 채용 한 번을 처음부터 끝까지 돌려 볼 수 있습니다.",
     visibility: "public",
     metrics: [
